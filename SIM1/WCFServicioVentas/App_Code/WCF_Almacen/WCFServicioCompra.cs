@@ -87,7 +87,14 @@ public class WCFServicioCompra : IWCFServicioCompra
                 return "ERROR: No se pudo conectar con Almacén.";
             }
 
-            return socket.EnviarYRecibir(trama).Trim();
+            string respuesta = socket.EnviarYRecibir(trama).Trim();
+
+            if (respuesta.Equals("SIN_DATOS", StringComparison.OrdinalIgnoreCase))
+            {
+                return "";
+            }
+
+            return respuesta;
         }
         catch (Exception ex)
         {

@@ -27,8 +27,14 @@ public class ProductoBLL
             // Consulta de productos
             if (transaccion == 2)
             {
-                return productoDAL.listarProductos()
-                    .stream()
+                List<NuevoProducto> productos = productoDAL.listarProductos();
+
+                if (productos == null || productos.isEmpty())
+                {
+                    return "SIN_DATOS";
+                }
+
+                return productos.stream()
                     .map(p -> p.getProducto() + "|" +
                             p.getNombre() + "|" +
                             p.getPrecio())

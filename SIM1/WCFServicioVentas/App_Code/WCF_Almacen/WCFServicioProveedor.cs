@@ -57,6 +57,7 @@ public class WCFServicioProveedor : IWCFServicioProveedor
         }
     }
 
+
     public Proveedor[] ConsultarProveedores()
     {
         ConexionSocket socket = new ConexionSocket("127.0.0.1", 5000);
@@ -65,24 +66,36 @@ public class WCFServicioProveedor : IWCFServicioProveedor
         {
             if (!socket.Conectar())
             {
+                Consola.Error("No se pudo conectar con Almacén.");
                 return Array.Empty<Proveedor>();
             }
 
             string respuesta = socket.EnviarYRecibir("PROVEEDOR|2").Trim();
 
-            if (string.IsNullOrWhiteSpace(respuesta) ||
-                respuesta.StartsWith("ERROR"))
+            if (respuesta.Equals("SIN_DATOS", StringComparison.OrdinalIgnoreCase))
             {
                 return Array.Empty<Proveedor>();
             }
 
-            string[] registros = respuesta.Split(';');
+            if (string.IsNullOrWhiteSpace(respuesta) ||
+                respuesta.StartsWith("ERROR", StringComparison.OrdinalIgnoreCase))
+            {
+                Consola.Error("Error al consultar proveedores: " + respuesta);
+                return Array.Empty<Proveedor>();
+            }
 
+            string[] registros = respuesta.Split(';');
             Proveedor[] proveedores = new Proveedor[registros.Length];
 
             for (int i = 0; i < registros.Length; i++)
             {
                 string[] datos = registros[i].Split('|');
+
+                if (datos.Length != 6)
+                {
+                    Consola.Error("Formato de respuesta incorrecto.");
+                    return Array.Empty<Proveedor>();
+                }
 
                 proveedores[i] = new Proveedor
                 {
@@ -97,8 +110,9 @@ public class WCFServicioProveedor : IWCFServicioProveedor
 
             return proveedores;
         }
-        catch
+        catch (Exception ex)
         {
+            Consola.Error("Problemas al consultar proveedores en Almacén: ", ex);
             return Array.Empty<Proveedor>();
         }
         finally
@@ -106,4 +120,5 @@ public class WCFServicioProveedor : IWCFServicioProveedor
             socket.Desconectar();
         }
     }
+
 }

@@ -1,8 +1,8 @@
+
 package BLL;
 
 import DAL.ProveedorDAL;
 import Entity.NuevoProveedor;
-import java.sql.ResultSet;
 
 public class ProveedorBLL
 {
@@ -27,8 +27,15 @@ public class ProveedorBLL
             // CONSULTAR PROVEEDORES
             if (transaccion == 2)
             {
-                return proveedorDAL.listarProveedores()
-                    .stream()
+                java.util.List<NuevoProveedor> proveedores =
+                    proveedorDAL.listarProveedores();
+
+                if (proveedores == null || proveedores.isEmpty())
+                {
+                    return "SIN_DATOS";
+                }
+
+                return proveedores.stream()
                     .map(p -> p.getIDJuridica() + "|" +
                             p.getNombreEmpresa() + "|" +
                             p.getNombreContacto() + "|" +
@@ -48,22 +55,19 @@ public class ProveedorBLL
                 Integer.parseInt(datos[7])
             );
 
+            // INSERTAR PROVEEDOR
             if (transaccion == 0)
             {
                 return proveedorDAL.insertarProveedor(proveedor);
             }
 
+            // MODIFICAR PROVEEDOR
             if (transaccion == 1)
             {
-                ResultSet resultado =
+                NuevoProveedor existente =
                     proveedorDAL.consultarProveedor(proveedor.getIDJuridica());
 
-                if (resultado == null)
-                {
-                    return "ERROR: No se pudo consultar el proveedor";
-                }
-
-                if (!resultado.next())
+                if (existente == null)
                 {
                     return "NO_EXISTE: El proveedor no existe";
                 }
@@ -81,5 +85,5 @@ public class ProveedorBLL
         {
             return "ERROR: " + e.getMessage();
         }
-    }//procesoTrama.
-}//ProveedorBLL.
+    }
+}
