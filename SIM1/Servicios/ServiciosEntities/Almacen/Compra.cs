@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 
 namespace ServiciosEntities.Almacen
 {
@@ -10,15 +11,26 @@ namespace ServiciosEntities.Almacen
     {
         [DataMember]
         public int TipoTransaccion { get; set; }
+
         [DataMember]
         public string Ingreso { get; set; } = string.Empty;
+
         [DataMember]
         public string Compra_ { get; set; } = string.Empty;
+
         [DataMember]
         public string Juridica { get; set; } = string.Empty;
+
         [DataMember]
         public string NoProducto { get; set; } = string.Empty;
+
         [DataMember]
         public string Cantidad { get; set; } = string.Empty;
+
+        [DataMember]
+        public string[] NoProductos { get; set; } = Array.Empty<string>();
+
+        [DataMember]
+        public string[] Cantidades { get; set; } = Array.Empty<string>();
     }
 }

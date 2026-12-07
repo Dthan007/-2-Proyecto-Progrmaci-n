@@ -6,6 +6,8 @@ import Entity.NuevoProveedor;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ProveedorDAL {
 
@@ -44,6 +46,44 @@ public class ProveedorDAL {
             return "ERROR";
         }
     }
+
+    public List<NuevoProveedor> listarProveedores() {
+
+        String sql = "{CALL SP_ListarProveedores()}";
+
+        List<NuevoProveedor> proveedores = new ArrayList<>();
+
+        try (
+            Connection conexion = ConexionSQL.conectar();
+            CallableStatement comando = conexion.prepareCall(sql);
+            ResultSet resultado = comando.executeQuery()
+        ) {
+
+            while (resultado.next()) {
+
+                NuevoProveedor proveedor = new NuevoProveedor(
+                    2,
+                    resultado.getString("ID_JURIDICA"),
+                    resultado.getString("NOMBREEMPRESA"),
+                    resultado.getString("NOMBRECONTACTO"),
+                    resultado.getString("TELEFONO"),
+                    resultado.getString("CORREO"),
+                    resultado.getInt("ESTADO")
+                );
+
+                proveedores.add(proveedor);
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                "Error al listar proveedores: " + e.getMessage()
+            );
+        }
+
+        return proveedores;
+    }
+
 
     public ResultSet consultarProveedor(String idJuridica) {
 

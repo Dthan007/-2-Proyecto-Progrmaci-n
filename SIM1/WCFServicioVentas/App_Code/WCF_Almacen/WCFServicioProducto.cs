@@ -2,6 +2,7 @@
 using Entities;
 using ServiciosEntities.Almacen;
 using System;
+using System.Collections.Generic;
 using System.Globalization;  //CultureInfo.InvariantCulture
 
 public class WCFServicioProducto : IWCFServicioProducto
@@ -63,4 +64,59 @@ public class WCFServicioProducto : IWCFServicioProducto
                 socket.Desconectar();
             }
         }
+
+
+    public List<Producto> ConsultarProductos()
+    {
+        List<Producto> productos = new List<Producto>();
+
+        ConexionSocket socket = new ConexionSocket("127.0.0.1", 5000);
+
+        try
+        {
+            if (!socket.Conectar())
+            {
+                throw new Exception("No se pudo conectar con Almacén.");
+            }
+
+            string respuesta = socket.EnviarYRecibir("PRODUCTO|2").Trim();
+
+            if (string.IsNullOrEmpty(respuesta))
+            {
+                return productos;
+            }
+
+            if (respuesta.StartsWith("ERROR", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new Exception(respuesta);
+            }
+
+            string[] registros = respuesta.Split(';');
+
+            foreach (string registro in registros)
+            {
+                string[] datos = registro.Split('|');
+
+                if (datos.Length != 3)
+                {
+                    throw new Exception("Formato de respuesta incorrecto.");
+                }
+
+                productos.Add(new Producto
+                {
+                    NumeroProducto = datos[0],
+                    NombreProducto = datos[1],
+                    Precio = double.Parse(datos[2], CultureInfo.InvariantCulture),
+                    TipoTransaccion = 0
+                });
+            }
+
+            return productos;
+        }
+        finally
+        {
+            socket.Desconectar();
+        }
     }
+
+}

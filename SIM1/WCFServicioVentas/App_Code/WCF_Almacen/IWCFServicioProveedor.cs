@@ -7,4 +7,7 @@ public interface IWCFServicioProveedor
 {
     [OperationContract]
     RespuestaServicio MantenimientoProveedor(Proveedor proveedor);
+
+    [OperationContract]
+    Proveedor[] ConsultarProveedores();
 }

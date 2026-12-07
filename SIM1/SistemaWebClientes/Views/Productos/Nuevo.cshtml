@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Nuevo Producto";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Registrar Producto</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Mensaje"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <form asp-controller="Productos"
+                  asp-action="Registrar"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Número de Producto</label>
+                    <input type="text"
+                           name="numeroProducto"
+                           class="form-control"
+                           maxlength="10"
+                           pattern="[0-9]{10}"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Producto</label>
+                    <input type="text"
+                           name="nombreProducto"
+                           class="form-control"
+                           maxlength="100"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio</label>
+                    <input type="text"
+                           name="precio"
+                           class="form-control"
+                           inputmode="decimal"
+                           placeholder="Ej. 1250.50"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Registrar
+                </button>
+
+                <a asp-controller="Productos"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

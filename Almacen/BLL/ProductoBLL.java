@@ -1,6 +1,7 @@
 package BLL;
 
 import Entity.NuevoProducto;
+import java.util.List;
 import DAL.ProductoDAL;
 
 public class ProductoBLL 
@@ -22,6 +23,17 @@ public class ProductoBLL
         try
         {
             int transaccion = Integer.parseInt(datos[1]);
+
+            // Consulta de productos
+            if (transaccion == 2)
+            {
+                return productoDAL.listarProductos()
+                    .stream()
+                    .map(p -> p.getProducto() + "|" +
+                            p.getNombre() + "|" +
+                            p.getPrecio())
+                    .collect(java.util.stream.Collectors.joining(";"));
+            }
 
             NuevoProducto nuevoProducto =
                 new NuevoProducto(
@@ -48,4 +60,10 @@ public class ProductoBLL
             return "ERROR: Los datos numéricos no son válidos";
         }
     }//procesoTrama.
+
+    public List<NuevoProducto> listarProductos()
+    {
+        return productoDAL.listarProductos();
+    }
+    
 }//ProductoBLL.

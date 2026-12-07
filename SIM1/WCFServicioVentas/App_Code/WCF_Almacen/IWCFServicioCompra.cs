@@ -1,4 +1,5 @@
-﻿using Entities;
+﻿
+using Entities;
 using ServiciosEntities.Almacen;
 using System.ServiceModel;
 
@@ -7,4 +8,10 @@ public interface IWCFServicioCompra
 {
     [OperationContract]
     RespuestaServicio MantenimientoCompra(Compra compra);
+
+    [OperationContract]
+    string ConsultarUltimasCompras();
+
+    [OperationContract]
+    string ConsultarDetalleCompra(string noIngreso);
 }

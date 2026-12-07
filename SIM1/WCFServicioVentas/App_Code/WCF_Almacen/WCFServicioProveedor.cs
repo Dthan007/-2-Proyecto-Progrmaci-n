@@ -56,4 +56,54 @@ public class WCFServicioProveedor : IWCFServicioProveedor
             socket.Desconectar();
         }
     }
+
+    public Proveedor[] ConsultarProveedores()
+    {
+        ConexionSocket socket = new ConexionSocket("127.0.0.1", 5000);
+
+        try
+        {
+            if (!socket.Conectar())
+            {
+                return Array.Empty<Proveedor>();
+            }
+
+            string respuesta = socket.EnviarYRecibir("PROVEEDOR|2").Trim();
+
+            if (string.IsNullOrWhiteSpace(respuesta) ||
+                respuesta.StartsWith("ERROR"))
+            {
+                return Array.Empty<Proveedor>();
+            }
+
+            string[] registros = respuesta.Split(';');
+
+            Proveedor[] proveedores = new Proveedor[registros.Length];
+
+            for (int i = 0; i < registros.Length; i++)
+            {
+                string[] datos = registros[i].Split('|');
+
+                proveedores[i] = new Proveedor
+                {
+                    IdJuridica = datos[0],
+                    NombreProveedor = datos[1],
+                    NombreContacto = datos[2],
+                    Telefono = datos[3],
+                    Correo = datos[4],
+                    Estado = int.Parse(datos[5])
+                };
+            }
+
+            return proveedores;
+        }
+        catch
+        {
+            return Array.Empty<Proveedor>();
+        }
+        finally
+        {
+            socket.Desconectar();
+        }
+    }
 }

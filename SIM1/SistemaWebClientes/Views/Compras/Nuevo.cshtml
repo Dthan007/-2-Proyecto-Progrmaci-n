@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = "Nueva Compra";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Registrar Nueva Compra</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <form asp-action="Agregar" method="post">
+
+                <h5 class="mb-3">Información de la compra</h5>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Número de ingreso</label>
+                        <input type="text"
+                               name="ingreso"
+                               class="form-control"
+                               maxlength="10"
+                               pattern="[0-9]{10}"
+                               inputmode="numeric"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Fecha de compra</label>
+                        <input type="date"
+                               name="fecha"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Cédula jurídica</label>
+                        <input type="text"
+                               id="juridica"
+                               name="juridica"
+                               class="form-control"
+                               maxlength="10"
+                               pattern="[0-9]{10}"
+                               inputmode="numeric"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre de empresa</label>
+                        <input type="text"
+                               id="nombreEmpresa"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Productos</h5>
+
+                    <button type="button"
+                            id="agregarProducto"
+                            class="btn btn-success btn-sm">
+                        Agregar producto
+                    </button>
+                </div>
+
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="tablaProductos">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Código de producto</th>
+                                <th>Nombre del producto</th>
+                                <th>Cantidad</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaProductos">
+                            <tr>
+                                <td>
+                                    <input type="text"
+                                           name="noProductos"
+                                           class="form-control codigoProducto"
+                                           maxlength="10"
+                                           pattern="[0-9]{10}"
+                                           inputmode="numeric"
+                                           required />
+                                </td>
+
+                                <td>
+                                    <input type="text"
+                                           class="form-control nombreProducto"
+                                           readonly />
+                                </td>
+
+                                <td>
+                                    <input type="number"
+                                           name="cantidades"
+                                           class="form-control"
+                                           min="1"
+                                           required />
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm eliminarProducto">
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Agregar compra
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/compras-nuevo.js"></script>
+}

@@ -6,6 +6,8 @@ import Entity.NuevoProducto;
 import java.sql.Connection;
 import java.sql.CallableStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ProductoDAL {
 
@@ -73,4 +75,39 @@ public class ProductoDAL {
             return "ERROR";
         }
     }
+
+    public List<NuevoProducto> listarProductos() {
+
+        List<NuevoProducto> productos = new ArrayList<>();
+
+        String sql = "{CALL SP_ListarProductos()}";
+
+        try (
+            Connection conexion = ConexionSQL.conectar();
+            CallableStatement comando = conexion.prepareCall(sql);
+            ResultSet resultado = comando.executeQuery()
+        ) {
+
+            while (resultado.next()) {
+
+                NuevoProducto producto = new NuevoProducto(
+                    0,
+                    resultado.getString("NumeroProducto"),
+                    resultado.getString("NombreProducto"),
+                    resultado.getDouble("Precio")
+                );
+
+                productos.add(producto);
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                "Error al consultar productos: " + e.getMessage()
+            );
+        }
+
+        return productos;
+    }
+
 }

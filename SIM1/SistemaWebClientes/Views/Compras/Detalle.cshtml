@@ -1,0 +1,91 @@
+﻿@model List<string[]>
+
+@{
+    ViewData["Title"] = "Detalle de Compra";
+
+    var compra = Model?.FirstOrDefault();
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Detalle de Compra</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            @if (compra != null)
+            {
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Número de ingreso</label>
+                        <input class="form-control" value="@compra[0]" readonly />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Fecha</label>
+                        <input class="form-control"
+                               value="@(DateTime.TryParse(compra[1], out DateTime fecha)
+                                   ? fecha.ToString("dd/MM/yyyy")
+                                   : compra[1])"
+                               readonly />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Cédula jurídica</label>
+                        <input class="form-control" value="@compra[2]" readonly />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Empresa</label>
+                        <input class="form-control" value="@compra[3]" readonly />
+                    </div>
+                </div>
+
+                <h5 class="mb-3">Productos de la compra</h5>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Código de producto</th>
+                                <th>Nombre del producto</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var detalle in Model)
+                            {
+                                <tr>
+                                    <td>@detalle[4]</td>
+                                    <td>@detalle[5]</td>
+                                    <td>@detalle[6]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    No se encontró información de la compra.
+                </div>
+            }
+
+            <a asp-action="Index" class="btn btn-secondary mt-3">
+                Cerrar
+            </a>
+
+        </div>
+    </div>
+</div>

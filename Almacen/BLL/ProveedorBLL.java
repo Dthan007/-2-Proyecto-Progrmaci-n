@@ -24,6 +24,20 @@ public class ProveedorBLL
         {
             int transaccion = Integer.parseInt(datos[1]);
 
+            // CONSULTAR PROVEEDORES
+            if (transaccion == 2)
+            {
+                return proveedorDAL.listarProveedores()
+                    .stream()
+                    .map(p -> p.getIDJuridica() + "|" +
+                            p.getNombreEmpresa() + "|" +
+                            p.getNombreContacto() + "|" +
+                            p.getTelefono() + "|" +
+                            p.getCorreo() + "|" +
+                            p.getEstado())
+                    .collect(java.util.stream.Collectors.joining(";"));
+            }
+
             NuevoProveedor proveedor = new NuevoProveedor(
                 transaccion,
                 datos[2],

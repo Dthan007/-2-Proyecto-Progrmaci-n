@@ -1,3 +1,4 @@
+
 package BLL;
 
 import java.time.LocalDate;
@@ -18,10 +19,10 @@ public class CompraValidacion
             return "Operación no válida";
         }
 
-        //if (!datos[1].equals("5"))
-        //{
-        //    return "La transacción de compra debe ser 5";
-        //}
+        if (!datos[1].equals("5"))
+        {
+            return "La transacción de compra debe ser 5";
+        }
 
         if (datos[2].isEmpty())
         {
@@ -51,7 +52,7 @@ public class CompraValidacion
         try
         {
             DateTimeFormatter formato =
-                DateTimeFormatter.ofPattern("yyyyMMdd");
+                DateTimeFormatter.ofPattern("uuuuMMdd");
 
             LocalDate.parse(datos[3], formato);
         }
@@ -131,5 +132,5 @@ public class CompraValidacion
         }
 
         return "OK";
-    }//validar.
-}//CompraValidacion.
+    }
+}

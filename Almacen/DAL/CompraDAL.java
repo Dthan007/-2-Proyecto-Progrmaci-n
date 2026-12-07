@@ -16,6 +16,7 @@ import java.time.format.DateTimeFormatter;
 
 public class CompraDAL {
 
+    // REGISTRAR COMPRA
     public String insertarCompra(NuevaCompra compra) {
 
         String sql = "{CALL SP_InsertarCompra(?, ?, ?, ?)}";
@@ -75,6 +76,116 @@ public class CompraDAL {
             }
 
             return "ERROR: El procedimiento no devolvió respuesta.";
+
+        } catch (Exception e) {
+
+            return "ERROR: " + e.getMessage();
+        }
+    }
+
+    // CONSULTAR LAS ÚLTIMAS 10 COMPRAS
+    public String listarUltimasCompras() {
+
+        String sql = "{CALL SP_ConsultarUltimasCompras()}";
+
+        StringBuilder respuesta = new StringBuilder();
+
+        try (
+            Connection conexion = ConexionSQL.conectar();
+            CallableStatement comando =
+                conexion.prepareCall(sql);
+            ResultSet resultado = comando.executeQuery()
+        ) {
+
+            while (resultado.next()) {
+
+                if (respuesta.length() > 0) {
+                    respuesta.append(";");
+                }
+
+                respuesta.append(
+                    resultado.getString("Ingreso")
+                ).append("|");
+
+                respuesta.append(
+                    resultado.getDate("FechaCompra")
+                        .toLocalDate()
+                        .format(DateTimeFormatter.ISO_LOCAL_DATE)
+                ).append("|");
+
+                respuesta.append(
+                    resultado.getString("Juridica")
+                ).append("|");
+
+                respuesta.append(
+                    resultado.getString("NombreEmpresa")
+                );
+            }
+
+            return respuesta.toString();
+
+        } catch (Exception e) {
+
+            return "ERROR: " + e.getMessage();
+        }
+    }
+
+    // CONSULTAR DETALLE DE UNA COMPRA
+    public String consultarDetalleCompra(String noIngreso) {
+
+        String sql = "{CALL SP_ConsultarDetalleCompra(?)}";
+
+        StringBuilder respuesta = new StringBuilder();
+
+        try (
+            Connection conexion = ConexionSQL.conectar();
+            CallableStatement comando =
+                conexion.prepareCall(sql)
+        ) {
+
+            comando.setString(1, noIngreso);
+
+            try (ResultSet resultado = comando.executeQuery()) {
+
+                while (resultado.next()) {
+
+                    if (respuesta.length() > 0) {
+                        respuesta.append(";");
+                    }
+
+                    respuesta.append(
+                        resultado.getString("Ingreso")
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getDate("FechaCompra")
+                            .toLocalDate()
+                            .format(DateTimeFormatter.ISO_LOCAL_DATE)
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getString("Juridica")
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getString("NombreEmpresa")
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getString("NoProducto")
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getString("NombreProducto")
+                    ).append("|");
+
+                    respuesta.append(
+                        resultado.getInt("Cantidad")
+                    );
+                }
+            }
+
+            return respuesta.toString();
 
         } catch (Exception e) {
 

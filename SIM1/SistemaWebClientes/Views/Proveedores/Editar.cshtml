@@ -1,0 +1,113 @@
+﻿@model ServicioProveedor.Proveedor
+
+@{
+    ViewData["Title"] = "Modificar proveedor";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Modificar proveedor</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <form asp-action="Modificar" method="post">
+
+                <input type="hidden"
+                       name="idJuridica"
+                       value="@Model.IdJuridica" />
+
+                <div class="mb-3">
+                    <label class="form-label">Cédula jurídica</label>
+                    <input type="text"
+                           class="form-control"
+                           value="@Model.IdJuridica"
+                           readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Empresa</label>
+                    <input type="text"
+                           name="nombreProveedor"
+                           class="form-control"
+                           maxlength="100"
+                           value="@Model.NombreProveedor"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del contacto</label>
+                    <input type="text"
+                           name="nombreContacto"
+                           class="form-control"
+                           maxlength="75"
+                           value="@Model.NombreContacto"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text"
+                           name="telefono"
+                           class="form-control"
+                           maxlength="8"
+                           pattern="[0-9]{8}"
+                           inputmode="numeric"
+                           value="@Model.Telefono"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email"
+                           name="correo"
+                           class="form-control"
+                           maxlength="75"
+                           value="@Model.Correo"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Estado</label>
+
+                    <select name="estado" class="form-select">
+                        @if (Model.Estado == 1)
+                        {
+                            <option value="1" selected>Activo</option>
+                            <option value="0">Inactivo</option>
+                        }
+                        else
+                        {
+                            <option value="1">Activo</option>
+                            <option value="0" selected>Inactivo</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        Modificar
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
