@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace BLL
-{
+{  
     public class Cifrado
     {
         private static readonly byte[] Clave = Encoding.UTF8.GetBytes("ClaveSecretaCUC1ClaveSecretaCuc1");

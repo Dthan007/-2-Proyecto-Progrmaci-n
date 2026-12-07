@@ -67,7 +67,7 @@ public class SalidaValidacion {
                 return "El numero de producto debe tener 10 caracteres";
             }
 
-            if (noProducto.matches("\\d{10}")){
+            if (!noProducto.matches("\\d{10}")){
                 return "El numero de factura debe contener unicamente numeros";
             }
 
@@ -80,7 +80,7 @@ public class SalidaValidacion {
                 return "La cantidad debe tener 7 caracteres";
             }
 
-            if (!cantidad.matches("\\\\d{7}")){
+            if (!cantidad.matches("\\d{7}")){
                 return "La cantidad debe contener unicamente numeros";
             }
 
