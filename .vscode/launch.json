@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Servidor Almacen",
+      "request": "launch",
+      "mainClass": "BLL.Servidor",
+      "vmArgs": [
+        "-Djava.library.path=${workspaceFolder}/Almacen",
+        "--enable-native-access=ALL-UNNAMED"
+      ]
+    }
+  ]
+}

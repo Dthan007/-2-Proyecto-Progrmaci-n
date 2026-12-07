@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="../BLL/BLL.csproj" Id="b8103f02-6dc9-40ed-9756-11949dc3be83" />
   <Project Path="../Servicios/ServiciosEntities/ServiciosEntities.csproj" Id="6b2e2777-ceab-47fb-9c6f-f4b1861aef96" />
+  <Project Path="../SistemaWebCliente/SistemaWebClientes.csproj" Id="e8864239-34c7-4278-be35-7be89a795da7" />
   <Project Path="../WCFServicioVentas/" Type="Website" DisplayName="WCFServicioVentas">
     <BuildType Project="Debug" />
     <Properties Name="WebsiteProperties">

@@ -9,7 +9,7 @@ namespace Sistema_de_Ventas_y_Distribución
         private int tipoUsuarioActual = 0;
 
         //Desactivar Login
-        private static readonly bool loginHabilitado = false;
+        private static readonly bool loginHabilitado = false; //Cambiar entre true-false para habilitar login
 
         public frmCentral()
         {

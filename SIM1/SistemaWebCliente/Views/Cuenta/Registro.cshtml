@@ -1,0 +1,86 @@
+﻿
+@model SistemaWebClientes.Models.RegistroViewModel
+
+@{
+    ViewData["Title"] = "Registro de cliente";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">Crear cuenta de cliente</h2>
+
+                    <form asp-controller="Cuenta" asp-action="Registro" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Identificacion" class="form-label">Identificación</label>
+                            <input asp-for="Identificacion" class="form-control" placeholder="Ingrese su identificación" />
+                            <span asp-validation-for="Identificacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label">Nombre</label>
+                            <input asp-for="Nombre" class="form-control" placeholder="Ingrese su nombre" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PrimerApellido" class="form-label">Primer apellido</label>
+                            <input asp-for="PrimerApellido" class="form-control" placeholder="Ingrese su primer apellido" />
+                            <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SegundoApellido" class="form-label">Segundo apellido</label>
+                            <input asp-for="SegundoApellido" class="form-control" placeholder="Ingrese su segundo apellido" />
+                            <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico</label>
+                            <input asp-for="CorreoElectronico" class="form-control" placeholder="ejemplo@correo.com" />
+                            <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Usuario" class="form-label">Usuario</label>
+                            <input asp-for="Usuario" class="form-control" placeholder="Cree un nombre de usuario" />
+                            <span asp-validation-for="Usuario" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Contrasena" class="form-label">Contraseña</label>
+                            <input asp-for="Contrasena" class="form-control" placeholder="Cree una contraseña" />
+                            <span asp-validation-for="Contrasena" class="text-danger"></span>
+                            <small class="text-muted">
+                                Debe contener exactamente 14 caracteres, incluyendo mayúsculas,
+                                minúsculas, números y caracteres especiales.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Registrarse
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a asp-controller="Cuenta" asp-action="Login">
+                            ¿Ya tienes una cuenta? Inicia sesión
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

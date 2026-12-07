@@ -17,7 +17,6 @@ def procesar_cola(ruta_archivo):
         cola_bitacora.task_done()
 
 
-"""nuevo"""
 def registrar (trama, movimiento):
     registro = {
         "fecha": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
