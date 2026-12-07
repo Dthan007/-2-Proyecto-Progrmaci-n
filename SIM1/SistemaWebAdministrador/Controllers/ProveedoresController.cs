@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ServicioProveedor;
 using System.Text.RegularExpressions;
 
-namespace SistemaWebClientes.Controllers
+namespace SistemaWebAdministrador.Controllers
 {
     public class ProveedoresController : Controller
     {

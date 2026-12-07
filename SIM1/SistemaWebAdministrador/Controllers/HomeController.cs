@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using SistemaWebClientes.Models;
+using SistemaWebAdministrador.Models;
 using System.Diagnostics;
 
-namespace SistemaWebClientes.Controllers
+namespace SistemaWebAdministrador.Controllers
 {
     public class HomeController : Controller
     {

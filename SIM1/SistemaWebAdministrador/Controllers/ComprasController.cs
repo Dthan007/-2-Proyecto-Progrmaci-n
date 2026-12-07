@@ -9,7 +9,7 @@ using System.Linq;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace SistemaWebClientes.Controllers
+namespace SistemaWebAdministrador.Controllers
 {
     public class ComprasController : Controller
     {

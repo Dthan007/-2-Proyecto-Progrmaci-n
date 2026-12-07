@@ -4,7 +4,7 @@ using ServicioProducto;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace SistemaWebClientes.Controllers
+namespace SistemaWebAdministrador.Controllers
 {
     public class ProductosController : Controller
     {

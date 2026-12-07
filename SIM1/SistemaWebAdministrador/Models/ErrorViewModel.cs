@@ -1,4 +1,4 @@
-namespace SistemaWebClientes.Models
+namespace SistemaWebAdministrador.Models
 {
     public class ErrorViewModel
     {
