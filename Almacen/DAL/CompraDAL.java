@@ -122,6 +122,10 @@ public class CompraDAL {
                 );
             }
 
+            if (respuesta.length() == 0) {
+                return "SIN_DATOS";
+            }
+
             return respuesta.toString();
 
         } catch (Exception e) {
@@ -183,6 +187,10 @@ public class CompraDAL {
                         resultado.getInt("Cantidad")
                     );
                 }
+            }
+
+            if (respuesta.length() == 0) {
+                return "SIN_DATOS";
             }
 
             return respuesta.toString();

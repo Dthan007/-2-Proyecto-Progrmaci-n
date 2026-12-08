@@ -100,14 +100,18 @@ public class ProductoDAL {
                 productos.add(producto);
             }
 
+            return productos;
+
         } catch (Exception e) {
 
             System.out.println(
                 "Error al consultar productos: " + e.getMessage()
             );
-        }
 
-        return productos;
+            throw new RuntimeException(
+                "No se pudieron consultar los productos.", e
+            );
+        }
     }
 
 }

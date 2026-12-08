@@ -74,30 +74,52 @@ public class ProveedorDAL {
                 proveedores.add(proveedor);
             }
 
+            if (proveedores.isEmpty()) {
+                return null;
+            }
+
+            return proveedores;
+
         } catch (Exception e) {
 
             System.out.println(
                 "Error al listar proveedores: " + e.getMessage()
             );
-        }
 
-        return proveedores;
+            throw new RuntimeException(
+                "No se pudieron consultar los proveedores.", e
+            );
+        }
     }
 
-
-    public ResultSet consultarProveedor(String idJuridica) {
+    public NuevoProveedor consultarProveedor(String idJuridica) {
 
         String sql = "{CALL SP_ConsultarProveedor(?)}";
 
-        try {
-
+        try (
             Connection conexion = ConexionSQL.conectar();
-
-            CallableStatement comando = conexion.prepareCall(sql);
+            CallableStatement comando = conexion.prepareCall(sql)
+        ) {
 
             comando.setString(1, idJuridica);
 
-            return comando.executeQuery();
+            try (ResultSet resultado = comando.executeQuery()) {
+
+                if (resultado.next()) {
+
+                    return new NuevoProveedor(
+                        2,
+                        resultado.getString("ID_JURIDICA"),
+                        resultado.getString("NOMBREEMPRESA"),
+                        resultado.getString("NOMBRECONTACTO"),
+                        resultado.getString("TELEFONO"),
+                        resultado.getString("CORREO"),
+                        resultado.getInt("ESTADO")
+                    );
+                }
+
+                return null;
+            }
 
         } catch (Exception e) {
 
@@ -105,9 +127,12 @@ public class ProveedorDAL {
                 "Error al consultar proveedor: " + e.getMessage()
             );
 
-            return null;
+            throw new RuntimeException(
+                "No se pudo consultar el proveedor.", e
+            );
         }
     }
+    
 
     public String modificarProveedor(NuevoProveedor proveedor) {
 

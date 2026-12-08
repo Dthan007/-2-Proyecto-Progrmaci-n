@@ -163,7 +163,7 @@ namespace SistemaWebAdministrador.Controllers
                 TempData["Error"] =
                     "Error al consultar proveedores: " + ex.Message;
 
-                return RedirectToAction("Index");
+                return View("Index", Array.Empty<Proveedor>());
             }
         }
 
