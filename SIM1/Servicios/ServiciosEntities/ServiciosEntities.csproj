@@ -48,6 +48,7 @@
     <Compile Include="CompraConsulta.cs" />
     <Compile Include="DatosUsuario.cs" />
     <Compile Include="DatosUsuarioConsulta.cs" />
+    <Compile Include="DatosUsuarioListado.cs" />
     <Compile Include="ProductoCompra.cs" />
     <Compile Include="ProductoCompraConsulta.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -55,6 +56,7 @@
     <Compile Include="RespuestaCompraCliente.cs" />
     <Compile Include="RespuestaConsultaUsuario.cs" />
     <Compile Include="RespuestaDetalleCompra.cs" />
+    <Compile Include="RespuestaListaUsuarios.cs" />
     <Compile Include="RespuestaServicio.cs" />
     <Compile Include="SolicitudCambioEstado.cs" />
     <Compile Include="SolicitudCliente.cs" />

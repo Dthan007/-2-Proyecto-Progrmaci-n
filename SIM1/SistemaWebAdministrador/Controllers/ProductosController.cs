@@ -1,4 +1,4 @@
-﻿
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ServicioProducto;
 using System.Globalization;
@@ -8,6 +8,18 @@ namespace SistemaWebAdministrador.Controllers
 {
     public class ProductosController : Controller
     {
+
+        public override void OnActionExecuting(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context) //Validacion de sesion - Si no hay sesion iniciada redirige al login
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("IdUsuario")))
+            {
+                context.Result = RedirectToAction("Login", "Cuenta");
+                return;
+            }
+
+            base.OnActionExecuting(context);
+        }
+
         public IActionResult Index()
         {
             return RedirectToAction("Consultar");

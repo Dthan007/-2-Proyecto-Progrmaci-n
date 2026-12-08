@@ -18,4 +18,7 @@ public interface IAutenticacionService
 
     [OperationContract]
     RespuestaConsultaUsuario ObtenerUsuarioPorIdentificacion(string identificacion);
+
+    [OperationContract]
+    RespuestaListaUsuarios ListarUsuarios();
 }

@@ -1,4 +1,4 @@
-﻿
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ServicioCompra;
 using ServicioProveedor;
@@ -13,6 +13,17 @@ namespace SistemaWebAdministrador.Controllers
 {
     public class ComprasController : Controller
     {
+        public override void OnActionExecuting(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context) // Validacion de sesion - Si no hay sesion iniciada redirige al login
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("IdUsuario")))
+            {
+                context.Result = RedirectToAction("Login", "Cuenta");
+                return;
+            }
+
+            base.OnActionExecuting(context);
+        }
+
         // LISTADO DE LAS ÚLTIMAS 10 COMPRAS
         public IActionResult Index()
         {

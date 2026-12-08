@@ -37,4 +37,9 @@ public class AutenticacionService : IAutenticacionService
         return new UsuarioBLL(CrearRepositorio())
             .ObtenerUsuarioPorIdentificacion(identificacion);
     }
+
+    public RespuestaListaUsuarios ListarUsuarios()
+    {
+        return new UsuarioBLL(CrearRepositorio()).ListarUsuarios();
+    }
 }

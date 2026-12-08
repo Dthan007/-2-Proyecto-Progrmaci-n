@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>SistemaWebAdministrador</AssemblyName>
     <RootNamespace>SistemaWebAdministrador</RootNamespace>
+    <UserSecretsId>2dddedd1-3707-4d03-8017-485919795ad2</UserSecretsId>
 </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.*" />
@@ -14,4 +15,7 @@
     <PackageReference Include="System.ServiceModel.Security" Version="4.10.*" />
     <PackageReference Include="System.ServiceModel.Federation" Version="4.10.*" />
   </ItemGroup>
+	<ItemGroup>
+		<Compile Include="..\BLL\Cifrado.cs" Link="Models\Cifrado.cs" />
+	</ItemGroup>
 </Project>

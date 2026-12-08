@@ -1,0 +1,177 @@
+﻿@model ServicioAutenticacion.DatosUsuarioListado[]
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">Gestión de Usuarios</h2>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Advertencia"] != null)
+    {
+        <div class="alert alert-warning">
+            <p>@TempData["Advertencia"]</p>
+
+            @if (TempData["ContrasenaTemporal"] != null)
+            {
+                <p>
+                    <strong>Usuario:</strong> @TempData["UsuarioTemporal"]
+                </p>
+
+                <p>
+                    <strong>Contraseña temporal:</strong>
+                    @TempData["ContrasenaTemporal"]
+                </p>
+            }
+        </div>
+    }
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Lista de usuarios</h5>
+
+            <a asp-action="Nuevo" class="btn btn-light btn-sm">
+                Registrar usuario
+            </a>
+        </div>
+
+        <div class="card-body">
+
+    <form asp-action="Consultar" method="get" class="mb-3">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="buscar"
+                   value="@ViewBag.Buscar"
+                   class="form-control"
+                   placeholder="Buscar por identificación, nombre o correo..." />
+
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Limpiar
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+
+                <table class="table table-bordered table-striped table-hover align-middle">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Identificación</th>
+                            <th>Nombre completo</th>
+                            <th>Correo electrónico</th>
+                            <th>Estado</th>
+                            <th>Tipo de usuario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Length > 0)
+                        {
+                            foreach (var usuario in Model)
+                            {
+                                <tr>
+                                    <td>@usuario.Identificacion</td>
+
+                                    <td>
+                                        @usuario.Nombre
+                                        @usuario.PrimerApellido
+                                        @usuario.SegundoApellido
+                                    </td>
+
+                                    <td>@usuario.CorreoElectronico</td>
+
+                                    <td>
+                                        @if (string.Equals(usuario.Estado, "activo", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (usuario.Tipo == 1)
+                                        {
+                                            <span>Administrador</span>
+                                        }
+                                        else if (usuario.Tipo == 2)
+                                        {
+                                            <span>Cliente</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Desconocido</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (string.Equals(usuario.Estado, "activo", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <form asp-action="Inactivar"
+                                                  method="post"
+                                                  onsubmit="return confirm('¿Está seguro de que desea inactivar este usuario?');">
+
+                                                <input type="hidden"
+                                                       name="identificacion"
+                                                       value="@usuario.Identificacion" />
+
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Inactivar
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin acciones</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No se encontraron usuarios.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,6 +1,5 @@
 <Solution>
   <Project Path="../BLL/BLL.csproj" />
-  <Project Path="../Servicios/ServiciosBLL/ServiciosBLL.csproj" Id="7ee62ef7-8470-412f-8474-473f7ecfd0ed" />
   <Project Path="../Servicios/ServiciosEntities/ServiciosEntities.csproj" Id="6b2e2777-ceab-47fb-9c6f-f4b1861aef96" />
   <Project Path="../SistemaWebAdministrador/SistemaWebAdministrador.csproj" />
   <Project Path="../SistemaWebCliente/SistemaWebClientes.csproj" />

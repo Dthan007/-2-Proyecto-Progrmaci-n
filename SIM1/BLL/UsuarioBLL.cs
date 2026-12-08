@@ -2,6 +2,7 @@
 using System.Security.Cryptography;
 using Entities;
 using MongoDB.Driver;
+using System.Linq; //para select() y ToList()
 
 namespace BLL
 {
@@ -254,6 +255,43 @@ namespace BLL
                 {
                     Resultado = false,
                     Mensaje = "No se pudo acceder a la base de datos de usuarios."
+                };
+            }
+        }
+
+        public RespuestaListaUsuarios ListarUsuarios() //Obtiene los documentos de MOngo, los convierte, devuelve datos sin contraseña ni user
+        {
+            try
+            {
+                var documentos = repositorio.ObtenerTodos();
+
+                var usuarios = documentos.Select(documento => new DatosUsuarioListado
+                {
+                    Identificacion = documento.Identificacion,
+                    Nombre = documento.Nombre,
+                    PrimerApellido = documento.PrimerApellido,
+                    SegundoApellido = documento.SegundoApellido,
+                    CorreoElectronico = documento.CorreoElectronico,
+                    Estado = documento.Estado,
+                    Tipo = documento.Tipo
+                }).ToList();
+
+                return new RespuestaListaUsuarios
+                {
+                    Resultado = true,
+                    Mensaje = "Usuarios consultados correctamente.",
+                    Usuarios = usuarios
+                };
+            }
+            catch (Exception ex) when (ex is MongoException || ex is TimeoutException)
+            {
+                Consola.Error("No se pudo consultar la lista de usuarios en MongoDB.", ex);
+
+                return new RespuestaListaUsuarios
+                {
+                    Resultado = false,
+                    Mensaje = "No se pudo acceder a la base de datos de usuarios.",
+                    Usuarios = new System.Collections.Generic.List<DatosUsuarioListado>()
                 };
             }
         }
